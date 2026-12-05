@@ -237,7 +237,7 @@ const pad=n=>String(n).padStart(2,'0');
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const ni=v=>String(v??'').trim()||'N/I';
 const val=k=>($(k).value||'').trim();
-const show17=()=>S.cargaSolta||S.condicao.trim().toLowerCase()!=='vazio';
+const show17=()=>true; /* 17 pontos do caminhão sempre (cheio, vazio e carga solta) */
 
 /* ---------- itens OK/NOK/NA ---------- */
 function items(el,list,arr,numbered=true){
