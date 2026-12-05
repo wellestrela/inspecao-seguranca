@@ -8,6 +8,7 @@
 <style>
 :root{--background:oklch(96.8% .007 247.896);--card:#fff;--primary:oklch(37.9% .146 265.522);--primary-fg:#fff;--muted:oklch(98.4% .003 247.858);--muted-fg:oklch(55.4% .046 257.417);--accent:oklch(76.9% .188 70.08);--destructive:oklch(57.7% .245 27.325);--border:oklch(92.9% .013 255.508);--input:oklch(86.9% .022 252.894);--ink:oklch(20.8% .042 265.755);--gold:oklch(82.8% .189 84.429);--label:oklch(44.6% .043 257.281);--surface:oklch(96.8% .007 247.896);--success:oklch(62.7% .194 149.214);--success-border:oklch(52.7% .154 150.069);--neutral:oklch(44.6% .043 257.281);--neutral-border:oklch(37.2% .044 257.287);--info:oklch(93.2% .032 255.585);--info-border:oklch(88.2% .059 254.128);--auto:oklch(93.5% .04 255);--auto-border:oklch(70% .12 260)}
 *{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
 body{margin:0;background:var(--background);color:oklch(27.9% .041 260.031);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%}
 .wrap{max-width:48rem;margin:auto;padding:12px 12px 40px}
 .card{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.1);border-top:4px solid var(--accent);border-radius:16px;margin-bottom:16px;padding:16px}
@@ -110,7 +111,7 @@ dialog .da button.p{background:var(--primary);color:#fff;border-color:var(--prim
 
 <form id="frm" onsubmit="return false" autocomplete="off">
 <section class="card">
-  <div class="st">📋 Identificação da Operação &amp; Unidade</div>
+  <div class="st">📷 Registro fotográfico — tire as fotos primeiro</div>
   <div style="margin-bottom:16px">
     <span class="lb">TIPO DE CARGA</span>
     <div class="row" role="group" aria-label="Tipo de carga">
@@ -118,6 +119,12 @@ dialog .da button.p{background:var(--primary);color:#fff;border-color:var(--prim
       <button type="button" class="btn o" id="tSolta" aria-pressed="false">Carga solta</button>
     </div>
   </div>
+  <p class="stat" style="margin-bottom:12px">As fotos preenchem sozinhas: lacre → lacre principal; container → nº do container, tamanho, tipo e placa do reboque; veículo → placa do veículo. Confira os campos em azul.</p>
+  <div class="ga" id="fotos"></div>
+</section>
+
+<section class="card">
+  <div class="st">📋 Identificação da Operação &amp; Unidade</div>
   <div class="ga">
     <label class="lb">DATA<input class="f" type="date" id="data"></label>
     <label class="lb">HORA<input class="f" type="time" id="hora"></label>
@@ -129,7 +136,6 @@ dialog .da button.p{background:var(--primary);color:#fff;border-color:var(--prim
         <div class="radios">
           <label><input type="radio" name="condicao" value="Cheio">Cheio</label>
           <label><input type="radio" name="condicao" value="Vazio" checked>Vazio</label>
-          <label><input type="radio" name="condicao" value="Reap.">Reap.</label>
         </div>
       </div>
       <div><label class="lb">Nº CONTAINER<input class="f" id="numContainer" placeholder="MSKU1234567" maxlength="13" style="text-transform:uppercase"></label><div class="hint" id="cntrH"></div></div>
@@ -179,11 +185,6 @@ dialog .da button.p{background:var(--primary);color:#fff;border-color:var(--prim
 </section>
 
 <section class="card">
-  <div class="st">📷 Registro fotográfico</div>
-  <div class="ga" id="fotos"></div>
-</section>
-
-<section class="card">
   <div class="st">✍️ Parecer final e assinatura</div>
   <label class="lb" style="margin-bottom:12px">OBSERVAÇÕES<textarea class="f" id="observacoes" rows="4"></textarea></label>
   <label class="lb" style="margin-bottom:12px">RESULTADO DA INSPEÇÃO<select class="f" id="resultado"><option>APROVADO - SIM</option><option>REPROVADO - NÃO</option></select></label>
@@ -225,7 +226,7 @@ const FIELDS=['data','hora','placaVeiculo','placaReboque','numContainer','tamanh
 const PHOTOS=[
   {k:'lacre',t:'1. FOTO DO LACRE',b:'Tirar Foto Lacre',alt:'Foto do Lacre',cont:true,ai:'lacre'},
   {k:'container',t:'2. FOTO DO CONTAINER',b:'Tirar Foto Container',alt:'Foto do Container',cont:true,ai:'porta'},
-  {k:'veiculo',t:'3. FOTO DO VEÍCULO',b:'Tirar Foto Veículo',alt:'Foto do Veículo'},
+  {k:'veiculo',t:'3. FOTO DO VEÍCULO',b:'Tirar Foto Veículo',alt:'Foto do Veículo',ai:'placa'},
   {k:'cargaSolta',t:'4. FOTO DA CARGA SOLTA',b:'Tirar Foto Carga Solta',alt:'Foto da carga solta',solta:true},
   {k:'selfie',t:'SELFIE DO MOTORISTA / INSPETOR',b:'Tirar Selfie',alt:'Selfie do motorista / inspetor',cap:'user'}];
 const WORKER='https://checklist-email.welington-f1a.workers.dev/';
@@ -282,14 +283,49 @@ function isoOk(c){if(!/^[A-Z]{4}\d{7}$/.test(c))return null;const v={};let n=10;
 function isoTamTipo(iso){iso=String(iso||'').toUpperCase().replace(/\s/g,'');const o={};if(!/^[0-9L][0-9A-Z]{3}$/.test(iso))return o;
   o.tam={'2':"20'",'4':"40'",'L':"45'",'9':"45'"}[iso[0]]||'';const h=iso[1];const hc=['5','E','F'].includes(h)||iso[0]==='L';const g=iso[2];
   o.tipo=g==='R'?(hc?'RH':'RF'):g==='U'?'OT':g==='P'?'FR':g==='T'?'TK':g==='G'?(hc?'HC':'ST'):'';return o}
+/* placa: IA do servidor (tipo "placa") e, se não vier, leitura de texto no próprio aparelho */
+const PLACA_RE=/^[A-Z]{3}\d[A-Z0-9]\d{2}$/;
+function normPlaca(s){s=String(s||'').toUpperCase().replace(/[^A-Z0-9]/g,'');if(s.length!==7)return'';
+  const L={'0':'O','1':'I','2':'Z','4':'A','5':'S','6':'G','8':'B'},D={O:'0',Q:'0',D:'0',I:'1',L:'1',Z:'2',S:'5',G:'6',B:'8',T:'7',A:'4'};
+  const a=s.slice(0,3).split('').map(c=>L[c]||c).join(''),b=D[s[3]]||s[3],c=s[4],d=s.slice(5).split('').map(c=>D[c]||c).join('');
+  const p=a+b+c+d;return PLACA_RE.test(p)?p:''}
+const fmtPlaca=p=>p.slice(0,3)+'-'+p.slice(3);
+const loadJS=src=>new Promise((r,j)=>{const e=document.createElement('script');e.src=src;e.onload=r;e.onerror=j;document.head.appendChild(e)});
+async function placaLocal(dataUrl){
+  if(!window.Tesseract)await loadJS('https://cdn.jsdelivr.net/npm/tesseract.js@5.1.1/dist/tesseract.min.js');
+  const w=await Tesseract.createWorker('eng');
+  try{await w.setParameters({tessedit_char_whitelist:'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789- '});
+    const im=await loadImg(dataUrl);const c=document.createElement('canvas');const s=Math.min(1,1600/Math.max(im.width,im.height));c.width=im.width*s;c.height=im.height*s;const x=c.getContext('2d');x.filter='grayscale(1) contrast(1.6)';x.drawImage(im,0,0,c.width,c.height);
+    const{data}=await w.recognize(c);const T=data.text.toUpperCase();
+    const cands=(T.match(/[A-Z0-9]{3}[\s\-·.]?[A-Z0-9]{4}/g)||[]).map(normPlaca).filter(Boolean);
+    return cands[0]||'';
+  }finally{await w.terminate()}
+}
+async function callAI(kind,image){
+  const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),45000);
+  try{const res=await fetch(WORKER+'ocr',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind,image}),signal:ctl.signal});const out=await res.json().catch(()=>({}));if(!res.ok||!out.ok)throw Error(out.error||res.status);return out.result||{}}
+  finally{clearTimeout(tm)}
+}
+async function lerPlaca(image,dataUrl){
+  try{const r=await callAI('placa',image);const p=normPlaca(r.placa||r.placa_veiculo||r.placa_reboque||'');if(p)return p}catch(e){}
+  try{return await placaLocal(dataUrl)}catch(e){return''}
+}
 async function aiRead(p,dataUrl){
-  const box=$('ai_'+p.k);box.hidden=false;box.textContent=p.ai==='lacre'?'Lendo o número do lacre na foto…':'Lendo número e tipo do container na foto…';
+  const box=$('ai_'+p.k);box.hidden=false;box.textContent=p.ai==='lacre'?'Lendo o número do lacre na foto…':p.ai==='placa'?'Lendo a placa do veículo na foto…':'Lendo container e placa do reboque na foto…';
   try{
     const im=await loadImg(dataUrl);const s=Math.min(1,1280/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
     const image=c.toDataURL('image/jpeg',.85).split(',')[1];
-    const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),45000);
-    let out={};try{const res=await fetch(WORKER+'ocr',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind:p.ai,image}),signal:ctl.signal});out=await res.json().catch(()=>({}));if(!res.ok||!out.ok)throw Error(out.error||res.status)}finally{clearTimeout(tm)}
-    const r=out.result||{};const feitos=[];
+    if(p.ai==='placa'){
+      const pl=await lerPlaca(image,dataUrl);
+      if(pl&&!val('placaVeiculo')){setAuto('placaVeiculo',fmtPlaca(pl));save();box.innerHTML=`<span style="color:var(--success-border)">Lido da foto: placa ${esc(fmtPlaca(pl))}. Confira.</span>`}
+      else if(pl){box.innerHTML=normPlaca(val('placaVeiculo'))===pl?'<span style="color:var(--success-border)">Placa confere com a foto.</span>':`<span style="color:var(--destructive)">A foto mostra a placa ${esc(fmtPlaca(pl))}, diferente da digitada. Confira.</span>`}
+      else box.textContent='Não consegui ler a placa nesta foto. Digite à mão ou tire outra foto mais de perto, de frente para a placa.';
+      return;
+    }
+    const placaP=p.ai==='porta'?lerPlaca(image,dataUrl):null;
+    let r={};try{r=await callAI(p.ai,image)}catch(e){if(!placaP)throw e}
+    const feitos=[];
+    if(placaP){const pl=await placaP;if(pl&&!val('placaReboque')){setAuto('placaReboque',fmtPlaca(pl));feitos.push('placa do reboque '+fmtPlaca(pl))}}
     if(p.ai==='lacre'){
       const l=String(r.lacre||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
       if(l.length>=4){const typed=val('lacrePrincipal').toUpperCase().replace(/[^A-Z0-9]/g,'');
@@ -373,6 +409,7 @@ function save(){try{const o={S,sig:sigData};FIELDS.forEach(k=>o[k]=$(k).value);l
 function today(){const d=new Date();$('data').value=`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;$('hora').value=`${pad(d.getHours())}:${pad(d.getMinutes())}`}
 function load(){let o=null;try{o=JSON.parse(localStorage.getItem(KEY))}catch(e){}
   if(o){FIELDS.forEach(k=>{if(o[k]!=null)$(k).value=o[k]});if(o.S)S=Object.assign(S,o.S);sigData=o.sig||null}
+  if(S.condicao!=='Cheio')S.condicao='Vazio';
   if(!o||!$('data').value)today();
   $('det').querySelectorAll('input').forEach(x=>x.checked=S.det.includes(x.value));
   renderItems();chkCntr();applyMode();sizeSig();
