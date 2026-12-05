@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checklist de Inspeção - Estrela Logística</title>
+<meta name="description" content="Inspeção de segurança de veículo, container e lacre (FR-SGQ-058) da Estrela Logística e Transportes.">
+<style>
+:root{--background:oklch(96.8% .007 247.896);--card:#fff;--primary:oklch(37.9% .146 265.522);--primary-fg:#fff;--muted:oklch(98.4% .003 247.858);--muted-fg:oklch(55.4% .046 257.417);--accent:oklch(76.9% .188 70.08);--destructive:oklch(57.7% .245 27.325);--border:oklch(92.9% .013 255.508);--input:oklch(86.9% .022 252.894);--ink:oklch(20.8% .042 265.755);--gold:oklch(82.8% .189 84.429);--label:oklch(44.6% .043 257.281);--surface:oklch(96.8% .007 247.896);--success:oklch(62.7% .194 149.214);--success-border:oklch(52.7% .154 150.069);--neutral:oklch(44.6% .043 257.281);--neutral-border:oklch(37.2% .044 257.287);--info:oklch(93.2% .032 255.585);--info-border:oklch(88.2% .059 254.128);--auto:oklch(93.5% .04 255);--auto-border:oklch(70% .12 260)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--background);color:oklch(27.9% .041 260.031);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;-webkit-text-size-adjust:100%}
+.wrap{max-width:48rem;margin:auto;padding:12px 12px 40px}
+.card{background:var(--card);box-shadow:0 1px 3px rgba(0,0,0,.1);border-top:4px solid var(--accent);border-radius:16px;margin-bottom:16px;padding:16px}
+.hd{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;border-bottom:1px solid var(--border);padding-bottom:12px}
+.brand{display:inline-block;background:var(--ink);color:var(--gold);font-weight:800;font-size:18px;border-radius:4px;padding:4px 8px}
+.razao{margin-top:6px;font-size:14px;font-weight:800;color:var(--ink)}
+.small{font-size:11px;color:var(--muted-fg)}
+.cod{flex:none;border:1px solid var(--info-border);background:var(--info);color:var(--primary);border-radius:999px;padding:6px 12px;font-size:11px;font-weight:900;white-space:nowrap}
+h1{margin:12px 0 0;text-align:center;font-size:16px;font-weight:900;text-transform:uppercase;color:var(--ink)}
+.sub{text-align:center;font-size:11px;font-weight:700;color:var(--muted-fg);margin:2px 0 0}
+.st{color:var(--primary);text-transform:uppercase;border-bottom:1px solid var(--border);display:flex;align-items:center;gap:6px;margin:0 0 12px;padding-bottom:8px;font-size:12px;font-weight:700}
+.lb{display:block;color:var(--label);margin-bottom:4px;font-size:11px;font-weight:700}
+.f{display:block;width:100%;margin-top:4px;background:var(--muted);border:1px solid var(--input);color:var(--ink);border-radius:10px;outline:none;padding:8px 10px;font:600 16px/1.3 inherit;min-height:40px}
+@media(min-width:640px){.f{font-size:12px;min-height:36px}}
+.f:focus{border-color:var(--primary);box-shadow:0 0 0 2px oklch(37.9% .146 265.522/.15)}
+.f.auto{background:var(--auto);border-color:var(--auto-border)}
+textarea.f{min-height:96px;resize:vertical}
+.ga{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px}
+.full{grid-column:1/-1}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;white-space:nowrap;border-radius:6px;font:500 14px inherit;cursor:pointer;height:36px;padding:8px 16px;border:1px solid transparent}
+.btn.d{background:var(--primary);color:#fff;box-shadow:0 1px 2px rgba(0,0,0,.1)}
+.btn.o{background:#fff;border-color:var(--input);color:var(--ink);box-shadow:0 1px 2px rgba(0,0,0,.05)}
+.btn.sm{height:32px;padding:0 12px;font-size:12px}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+.radios{margin-top:4px;display:flex;gap:16px;background:var(--surface);border-radius:10px;padding:10px}
+.radios label{display:flex;align-items:center;gap:4px;font-size:12px;font-weight:700;cursor:pointer}
+.radios input{accent-color:var(--primary);width:16px;height:16px;margin:0}
+fieldset{border:0;padding:0;margin:0}
+fieldset:disabled{opacity:.5}
+.hint{font-size:11px;font-weight:700;margin-top:3px}
+.hint.e{color:var(--destructive)}.hint.o{color:var(--success-border)}
+.stat{font-size:11px;font-weight:700;color:var(--muted-fg);margin:0}
+.vvtt{background:var(--primary);color:#fff;border-radius:16px;margin-bottom:16px;padding:16px}
+.vvtt .st{color:var(--gold);border-color:rgba(255,255,255,.2)}
+.vg{margin-top:8px;display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;font-size:11px}
+.vi{background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.2);border-radius:8px;padding:8px}
+figure{margin:0}
+figure img{width:100%;height:auto;display:block}
+figcaption{margin-top:8px;text-align:center;font-size:12px;font-weight:700;color:var(--label)}
+.st.mt{margin-top:16px}
+.it{background:var(--muted);border:1px solid var(--border);border-radius:10px;display:flex;flex-direction:column;gap:8px;margin-bottom:8px;padding:10px}
+@media(min-width:640px){.it{flex-direction:row;justify-content:space-between;align-items:center}}
+.it .nm{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700}
+.num{background:var(--primary);color:var(--gold);border-radius:999px;flex:none;display:flex;align-items:center;justify-content:center;width:20px;height:20px;font-size:10px;font-weight:900}
+.sb{display:flex;gap:4px;align-self:flex-end}
+@media(min-width:640px){.sb{align-self:auto}}
+.bs{border:1px solid var(--input);background:#fff;color:var(--label);cursor:pointer;border-radius:8px;padding:6px 12px;font:700 11px inherit;min-height:32px;transition:background-color .12s,color .12s}
+.bs[data-s=OK].on{background:var(--success);color:#fff;border-color:var(--success-border)}
+.bs[data-s=NOK].on{background:var(--destructive);color:#fff;border-color:oklch(50.5% .213 27.518)}
+.bs[data-s="N/A"].on{background:var(--neutral);color:#fff;border-color:var(--neutral-border)}
+.det{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.det label{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;cursor:pointer}
+.det input{width:16px;height:16px;flex:none;accent-color:var(--primary);margin:0}
+.pc{border:2px dashed var(--input);background:var(--muted);text-align:center;border-radius:12px;display:flex;flex-direction:column;justify-content:space-between;padding:12px}
+.pc.ok{border-style:solid;border-color:var(--success-border)}
+.pc .t{font-size:11px;font-weight:800}
+.pc img{object-fit:contain;background:var(--surface);border:1px solid var(--input);border-radius:8px;width:100%;max-height:250px;margin:8px auto;display:block}
+.pc .ph{display:block;width:100%;margin-top:8px;padding:10px;border:0;border-radius:10px;background:var(--primary);color:#fff;font:700 12px inherit;cursor:pointer}
+.pc input{display:none}
+.pc .ai{font-size:11px;font-weight:700;color:var(--label);margin-top:6px;min-height:0}
+.sigh{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.sigh button{border:0;background:none;color:var(--destructive);font:700 10px inherit;cursor:pointer;padding:6px 0}
+canvas.sig{touch-action:none;background:#fff;border:2px solid var(--input);border-radius:10px;width:100%;height:120px;display:block}
+.g3{display:grid;grid-template-columns:1fr;gap:12px;margin-bottom:12px}
+@media(min-width:640px){.g3{grid-template-columns:2fr 1fr 1fr}}
+.acts{margin-top:16px;display:flex;flex-direction:column;gap:10px}
+.cta{text-transform:uppercase;cursor:pointer;border-radius:16px;display:flex;align-items:center;justify-content:center;gap:8px;width:100%;padding:16px;font:900 14px inherit;border:0;background:var(--primary);color:#fff}
+.cta:disabled{opacity:.6;cursor:not-allowed}
+.pend{text-align:center;font-size:12px;font-weight:700;color:var(--destructive);margin:0}
+.msg{text-align:center;font-size:12px;font-weight:700;color:var(--muted-fg);margin:0}
+.novo{display:block;margin:20px auto 0;background:none;border:1px solid var(--input);color:var(--label);border-radius:8px;padding:8px 14px;font:700 12px inherit;cursor:pointer}
+dialog{border:0;border-radius:16px;max-width:min(440px,92vw);padding:20px;color:var(--ink)}
+dialog::backdrop{background:rgba(10,15,40,.55)}
+dialog h3{margin:0 0 8px;font-size:16px;font-weight:900;text-transform:uppercase}
+dialog p{font-size:14px;margin:0 0 14px}
+dialog .da{display:flex;flex-direction:column;gap:8px}
+dialog .da button{border-radius:12px;padding:12px;font:800 14px inherit;cursor:pointer;border:1px solid var(--input);background:#fff;color:var(--ink)}
+dialog .da button.p{background:var(--primary);color:#fff;border-color:var(--primary)}
+.busy{position:fixed;inset:0;background:rgba(10,15,40,.5);display:none;align-items:center;justify-content:center;z-index:9;color:#fff;font:800 18px inherit}
+.busy.on{display:flex}
+.f:focus-visible,.btn:focus-visible,.bs:focus-visible,.cta:focus-visible,.ph:focus-visible{outline:3px solid oklch(60% .15 265);outline-offset:1px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header class="card">
+  <div class="hd">
+    <div>
+      <span class="brand">★ ESTRELA</span>
+      <div class="razao">ESTRELA LOGÍSTICA E TRANSPORTES LTDA</div>
+      <div class="small">CNPJ: 51.641.405/0001-40</div>
+      <div class="small">R Almirante Vivaldo Cheola, 271 - Santos/SP</div>
+    </div>
+    <div class="cod">FR-SGQ-058 Rev-00</div>
+  </div>
+  <h1>Inspeção de Segurança</h1>
+  <p class="sub" id="subT">(veículo, container e lacre)</p>
+</header>
+
+<form id="frm" onsubmit="return false" autocomplete="off">
+<section class="card">
+  <div class="st">📋 Identificação da Operação &amp; Unidade</div>
+  <div style="margin-bottom:16px">
+    <span class="lb">TIPO DE CARGA</span>
+    <div class="row" role="group" aria-label="Tipo de carga">
+      <button type="button" class="btn d" id="tCont" aria-pressed="true">Container</button>
+      <button type="button" class="btn o" id="tSolta" aria-pressed="false">Carga solta</button>
+    </div>
+  </div>
+  <div class="ga">
+    <label class="lb">DATA<input class="f" type="date" id="data"></label>
+    <label class="lb">HORA<input class="f" type="time" id="hora"></label>
+    <label class="lb">PLACA VEÍCULO<input class="f" id="placaVeiculo" placeholder="RPW-8H71" style="text-transform:uppercase"></label>
+    <label class="lb">PLACA REBOQUE<input class="f" id="placaReboque" placeholder="ABC-1D23" style="text-transform:uppercase"></label>
+    <fieldset id="fsCont" class="full ga">
+      <div class="full">
+        <span class="lb">CONDIÇÃO CONTAINER</span>
+        <div class="radios">
+          <label><input type="radio" name="condicao" value="Cheio">Cheio</label>
+          <label><input type="radio" name="condicao" value="Vazio" checked>Vazio</label>
+          <label><input type="radio" name="condicao" value="Reap.">Reap.</label>
+        </div>
+      </div>
+      <div><label class="lb">Nº CONTAINER<input class="f" id="numContainer" placeholder="MSKU1234567" maxlength="13" style="text-transform:uppercase"></label><div class="hint" id="cntrH"></div></div>
+      <label class="lb">TAMANHO<select class="f" id="tamanho"><option>20'</option><option selected>40'</option><option>45'</option></select></label>
+      <label class="lb">TIPO<input class="f" id="tipo" placeholder="HC / ST" style="text-transform:uppercase"></label>
+      <label class="lb">LACRE PRINCIPAL<input class="f" id="lacrePrincipal" style="text-transform:uppercase"></label>
+      <label class="lb">LACRE ADICIONAL<input class="f" id="lacreAdicional" style="text-transform:uppercase"></label>
+    </fieldset>
+    <label class="lb">CLIENTE<input class="f" id="cliente" placeholder="METSO INDEPENDENCIA" style="text-transform:uppercase"></label>
+    <div style="display:flex;flex-direction:column;gap:6px">
+      <label class="lb" style="margin:0">LOCALIZAÇÃO DA VISTORIA<input class="f" id="localizacao" placeholder="Pátio / Terminal - Santos/SP"></label>
+      <button type="button" class="btn o sm" id="gps">📍 Usar minha localização</button>
+      <p class="stat" id="gpsSt" role="status" hidden></p>
+    </div>
+  </div>
+</section>
+
+<section class="vvtt" id="secVvtt">
+  <div class="st">🛡️ Procedimento VVTT</div>
+  <div class="vg">
+    <div class="vi"><strong>V - VERIFICAR</strong> o lacre e mecanismos de fecho.</div>
+    <div class="vi"><strong>V - VERIFICAR</strong> o número do lacre.</div>
+    <div class="vi"><strong>T - TESTAR</strong> puxando o lacre após fechar.</div>
+    <div class="vi"><strong>T - TESTAR</strong> girando nas duas direções.</div>
+  </div>
+</section>
+
+<section class="card" id="sec17" aria-label="Inspeção do veículo">
+  <figure>
+    <img src="caminhao-container-pontos.jpg" width="1298" height="762" alt="Caminhão com container e os 17 pontos de inspeção do modelo">
+    <figcaption>Veículo e unidade de carga — 17 pontos</figcaption>
+  </figure>
+  <h2 class="st mt">🔍 Inspeção de Segurança (17 pontos)</h2>
+  <div id="l17"></div>
+</section>
+
+<section class="card" id="sec7" aria-label="Inspeção do container">
+  <figure>
+    <img src="container-vazio-pontos.jpg" width="1312" height="633" alt="Container vazio com portas abertas e os pontos de inspeção do modelo">
+    <figcaption>Container vazio — pontos de inspeção</figcaption>
+  </figure>
+  <h2 class="st mt">🔍 Inspeção de Segurança (7 pontos)</h2>
+  <div id="l7"></div>
+  <div id="lRf"></div>
+  <h3 class="st mt">Inspeção — Detecção</h3>
+  <div class="det" id="det"></div>
+</section>
+
+<section class="card">
+  <div class="st">📷 Registro fotográfico</div>
+  <div class="ga" id="fotos"></div>
+</section>
+
+<section class="card">
+  <div class="st">✍️ Parecer final e assinatura</div>
+  <label class="lb" style="margin-bottom:12px">OBSERVAÇÕES<textarea class="f" id="observacoes" rows="4"></textarea></label>
+  <label class="lb" style="margin-bottom:12px">RESULTADO DA INSPEÇÃO<select class="f" id="resultado"><option>APROVADO - SIM</option><option>REPROVADO - NÃO</option></select></label>
+  <div class="g3">
+    <label class="lb" style="margin:0">NOME DO MOTORISTA / INSPETOR<input class="f" id="inspetor" autocomplete="name"></label>
+    <label class="lb" style="margin:0">CPF<input class="f" id="cpf" inputmode="numeric" maxlength="14"></label>
+    <label class="lb" style="margin:0">TELEFONE<input class="f" id="telefone" type="tel" autocomplete="tel" maxlength="20"></label>
+  </div>
+  <div class="sigh"><span class="lb" style="margin:0">ASSINATURA DIGITAL</span><button type="button" id="sigClr">Limpar Assinatura</button></div>
+  <canvas class="sig" id="sig" aria-label="Área de assinatura"></canvas>
+</section>
+
+<section class="card" aria-label="Selfie do inspetor">
+  <h2 class="st">📷 Selfie do motorista / inspetor</h2>
+  <div id="fotoSelfie"></div>
+</section>
+
+<div class="acts">
+  <p class="pend" id="pend" role="status"></p>
+  <button type="button" class="cta" id="gerar">📲 Salvar PDF e Enviar pelo WhatsApp</button>
+  <p class="msg" id="msg" role="status" hidden></p>
+</div>
+<button type="button" class="novo" id="novo">Começar nova inspeção (apaga tudo)</button>
+</form>
+</div>
+
+<dialog id="dlg"><h3 id="dT"></h3><div id="dB"></div><div class="da" id="dA"></div></dialog>
+<div class="busy" id="busy">Gerando PDF…</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script>
+(()=>{
+const $=id=>document.getElementById(id);
+const P17=['Para-choques, Pneus, Aros','Motor','Pneus','Piso da Unidade Tratora','Tanque de Combustível','Cabine','Reservatório de Ar','Eixo de Transmissão','Quinta Roda','Sistema de Exaustão','Chassi','Portas','Lateral Direita','Lateral Esquerda','Parede Frontal','Teto / Capota','Piso Comp. Carga / Reefer / Pragas'];
+const P7=['Chassi','Porta','Lateral Direita','Lateral Esquerda','Parede Frontal','Teto','Piso'];
+const DET=['Quebrado','Cortado','Amassado','Furado','Faltando','Rachado','Sujo / Odor','Praga Visível'];
+const ST=['OK','NOK','N/A'],STL={'OK':'✓ OK','NOK':'✕ NOK','N/A':'N/A'};
+const FIELDS=['data','hora','placaVeiculo','placaReboque','numContainer','tamanho','tipo','lacrePrincipal','lacreAdicional','cliente','localizacao','observacoes','resultado','inspetor','cpf','telefone'];
+const PHOTOS=[
+  {k:'lacre',t:'1. FOTO DO LACRE',b:'Tirar Foto Lacre',alt:'Foto do Lacre',cont:true,ai:'lacre'},
+  {k:'container',t:'2. FOTO DO CONTAINER',b:'Tirar Foto Container',alt:'Foto do Container',cont:true,ai:'porta'},
+  {k:'veiculo',t:'3. FOTO DO VEÍCULO',b:'Tirar Foto Veículo',alt:'Foto do Veículo'},
+  {k:'cargaSolta',t:'4. FOTO DA CARGA SOLTA',b:'Tirar Foto Carga Solta',alt:'Foto da carga solta',solta:true},
+  {k:'selfie',t:'SELFIE DO MOTORISTA / INSPETOR',b:'Tirar Selfie',alt:'Selfie do motorista / inspetor',cap:'user'}];
+const WORKER='https://checklist-email.welington-f1a.workers.dev/';
+const KEY='inspecao-fr058';
+let S={cargaSolta:false,condicao:'Vazio',coordenadas:'',s17:P17.map(()=>'OK'),s7:P7.map(()=>'OK'),reefer:'N/A',det:[]};
+let fotos={},sigData=null,coords='';
+const pad=n=>String(n).padStart(2,'0');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const ni=v=>String(v??'').trim()||'N/I';
+const val=k=>($(k).value||'').trim();
+const show17=()=>S.cargaSolta||S.condicao.trim().toLowerCase()!=='vazio';
+
+/* ---------- itens OK/NOK/NA ---------- */
+function items(el,list,arr,numbered=true){
+  el.innerHTML=list.map((n,i)=>`<div class="it" role="group" aria-label="${esc(n)}"><div class="nm">${numbered?`<span class="num">${i+1}</span>`:''}<span>${esc(n)}</span></div><div class="sb">${ST.map(s=>`<button type="button" class="bs${arr[i]===s?' on':''}" data-s="${s}" data-i="${i}" aria-pressed="${arr[i]===s}">${STL[s]}</button>`).join('')}</div></div>`).join('');
+}
+function renderItems(){items($('l17'),P17,S.s17);items($('l7'),P7,S.s7);items($('lRf'),['Carcaça Ventil. Reefer'],[S.reefer],false)}
+[['l17','s17'],['l7','s7'],['lRf','reefer']].forEach(([id,k])=>$(id).addEventListener('click',e=>{const b=e.target.closest('.bs');if(!b)return;
+  if(k==='reefer')S.reefer=b.dataset.s;else S[k][+b.dataset.i]=b.dataset.s;renderItems();save()}));
+$('det').innerHTML=DET.map(d=>`<label><input type="checkbox" value="${esc(d)}">${esc(d)}</label>`).join('');
+$('det').addEventListener('change',()=>{S.det=[...$('det').querySelectorAll('input:checked')].map(x=>x.value);save()});
+
+/* ---------- fotos ---------- */
+function photoCard(p){
+  return `<div class="pc" id="pc_${p.k}"><span class="t">${p.t}</span><img id="img_${p.k}" alt="${esc(p.alt)}" hidden><input type="file" accept="image/*" capture="${p.cap||'environment'}" id="in_${p.k}" aria-label="${esc(p.alt)}"><div class="ai" id="ai_${p.k}" hidden></div><button type="button" class="ph" data-k="${p.k}">📸 ${p.b}</button></div>`;
+}
+$('fotos').innerHTML=PHOTOS.filter(p=>p.k!=='selfie').map(photoCard).join('');
+$('fotoSelfie').innerHTML=photoCard(PHOTOS[4]);
+document.addEventListener('click',e=>{const b=e.target.closest('.ph');if(b)$('in_'+b.dataset.k).click()});
+function loadImg(src){return new Promise((r,j)=>{const i=new Image();i.onload=()=>r(i);i.onerror=j;i.src=src})}
+async function processPhoto(file,k){
+  const u=URL.createObjectURL(file);
+  try{
+    const im=await loadImg(u);const s=Math.min(1,1600/Math.max(im.naturalWidth,im.naturalHeight));
+    const w=Math.round(im.naturalWidth*s),h=Math.round(im.naturalHeight*s);
+    const c=document.createElement('canvas');c.width=w;c.height=h;const x=c.getContext('2d');x.drawImage(im,0,0,w,h);
+    const raw=c.toDataURL('image/jpeg',.85);
+    const d=new Date(),ts=`${pad(d.getDate())}/${pad(d.getMonth()+1)}/${d.getFullYear()} ${pad(d.getHours())}:${pad(d.getMinutes())}`;
+    const fs=Math.max(16,Math.round(w/42));x.font=`700 ${fs}px Arial, sans-serif`;
+    const txt=`Estrela · Inspeção · ${ts}`;const tw=x.measureText(txt).width;
+    x.fillStyle='rgba(0,0,0,.6)';x.fillRect(w-tw-fs*1.2,h-fs*1.9,tw+fs*1.2,fs*1.9);x.fillStyle='#ffd23a';x.fillText(txt,w-tw-fs*.6,h-fs*.6);
+    return{dataUrl:c.toDataURL('image/jpeg',.8),width:w,height:h,ts,raw};
+  }finally{URL.revokeObjectURL(u)}
+}
+function showPhoto(k){const f=fotos[k],im=$('img_'+k);if(f){im.src=f.dataUrl;im.hidden=false}else{im.removeAttribute('src');im.hidden=true}$('pc_'+k).classList.toggle('ok',!!f)}
+PHOTOS.forEach(p=>$('in_'+p.k).addEventListener('change',async e=>{
+  const file=e.target.files&&e.target.files[0];e.target.value='';if(!file)return;
+  try{const f=await processPhoto(file,p.k);const raw=f.raw;delete f.raw;fotos[p.k]=f;showPhoto(p.k);dbPut(p.k,f);update();if(p.ai)aiRead(p,raw)}
+  catch(err){msgDlg('Foto não carregada','<p>Não foi possível ler a foto. Tente tirar de novo.</p>')}
+}));
+
+/* ---------- leitura por IA (mesmo servidor dos outros apps) ---------- */
+function isoOk(c){if(!/^[A-Z]{4}\d{7}$/.test(c))return null;const v={};let n=10;for(const ch of'ABCDEFGHIJKLMNOPQRSTUVWXYZ'){if(n%11===0)n++;v[ch]=n++}let s=0;for(let i=0;i<10;i++){const ch=c[i];s+=(i<4?v[ch]:+ch)*2**i}return(s%11)%10===+c[10]}
+function isoTamTipo(iso){iso=String(iso||'').toUpperCase().replace(/\s/g,'');const o={};if(!/^[0-9L][0-9A-Z]{3}$/.test(iso))return o;
+  o.tam={'2':"20'",'4':"40'",'L':"45'",'9':"45'"}[iso[0]]||'';const h=iso[1];const hc=['5','E','F'].includes(h)||iso[0]==='L';const g=iso[2];
+  o.tipo=g==='R'?(hc?'RH':'RF'):g==='U'?'OT':g==='P'?'FR':g==='T'?'TK':g==='G'?(hc?'HC':'ST'):'';return o}
+async function aiRead(p,dataUrl){
+  const box=$('ai_'+p.k);box.hidden=false;box.textContent=p.ai==='lacre'?'Lendo o número do lacre na foto…':'Lendo número e tipo do container na foto…';
+  try{
+    const im=await loadImg(dataUrl);const s=Math.min(1,1280/Math.max(im.width,im.height));const c=document.createElement('canvas');c.width=Math.round(im.width*s);c.height=Math.round(im.height*s);c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+    const image=c.toDataURL('image/jpeg',.85).split(',')[1];
+    const ctl=new AbortController();const tm=setTimeout(()=>ctl.abort(),45000);
+    let out={};try{const res=await fetch(WORKER+'ocr',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({kind:p.ai,image}),signal:ctl.signal});out=await res.json().catch(()=>({}));if(!res.ok||!out.ok)throw Error(out.error||res.status)}finally{clearTimeout(tm)}
+    const r=out.result||{};const feitos=[];
+    if(p.ai==='lacre'){
+      const l=String(r.lacre||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+      if(l.length>=4){const typed=val('lacrePrincipal').toUpperCase().replace(/[^A-Z0-9]/g,'');
+        if(!typed){setAuto('lacrePrincipal',l);feitos.push('lacre '+l)}
+        else if(typed!==l){box.innerHTML=`<span style="color:var(--destructive)">A foto mostra o lacre ${esc(l)}, diferente do digitado. Confira.</span>`;return}
+        else{box.innerHTML='<span style="color:var(--success-border)">Lacre confere com a foto.</span>';return}}
+    }else{
+      const cn=String(r.container||'').toUpperCase().replace(/[^A-Z0-9]/g,'');
+      if(/^[A-Z]{4}\d{7}$/.test(cn)&&!val('numContainer')){setAuto('numContainer',cn);feitos.push('container '+cn)}
+      const it=isoTamTipo(r.iso);if(it.tam){setAuto('tamanho',it.tam);feitos.push('tamanho '+it.tam)}
+      if(it.tipo&&!val('tipo')){setAuto('tipo',it.tipo);feitos.push('tipo '+it.tipo)}
+      chkCntr();
+    }
+    save();
+    box.innerHTML=feitos.length?`<span style="color:var(--success-border)">Lido da foto: ${esc(feitos.join(', '))}. Confira.</span>`:'Não consegui ler os dados nesta foto. Digite à mão.';
+  }catch(e){box.textContent='Leitura automática indisponível agora. Digite à mão.'}
+}
+function setAuto(id,v){const el=$(id);el.value=v;el.classList.add('auto')}
+$('frm').addEventListener('input',e=>e.target.classList&&e.target.classList.remove('auto'));
+
+/* ---------- container ---------- */
+function chkCntr(){const el=$('numContainer'),h=$('cntrH');const c=el.value.toUpperCase().replace(/[^A-Z0-9]/g,'');if(el.value!==c)el.value=c;
+  if(!c){h.textContent='';h.className='hint';return}const r=isoOk(c);
+  if(r===null){h.textContent='Formato: 4 letras + 7 números';h.className='hint e'}else if(!r){h.textContent='Dígito verificador não confere';h.className='hint e'}else{h.textContent='Número válido';h.className='hint o'}}
+$('numContainer').addEventListener('input',chkCntr);
+
+/* ---------- tipo de carga / condição ---------- */
+function applyMode(){
+  $('tCont').className='btn '+(S.cargaSolta?'o':'d');$('tSolta').className='btn '+(S.cargaSolta?'d':'o');
+  $('tCont').setAttribute('aria-pressed',!S.cargaSolta);$('tSolta').setAttribute('aria-pressed',S.cargaSolta);
+  $('fsCont').disabled=S.cargaSolta;$('secVvtt').hidden=S.cargaSolta;$('sec7').hidden=S.cargaSolta;$('sec17').hidden=!show17();
+  $('subT').textContent='(veículo, container e lacre)';
+  PHOTOS.forEach(p=>{const el=$('pc_'+p.k);if(p.cont)el.hidden=S.cargaSolta;if(p.solta)el.hidden=!S.cargaSolta});
+  document.querySelectorAll('input[name=condicao]').forEach(r=>r.checked=r.value===S.condicao);
+  update();
+}
+$('tCont').onclick=()=>{S.cargaSolta=false;applyMode();save()};
+$('tSolta').onclick=()=>{S.cargaSolta=true;applyMode();save()};
+document.querySelectorAll('input[name=condicao]').forEach(r=>r.addEventListener('change',()=>{S.condicao=r.value;applyMode();save()}));
+
+/* ---------- localização ---------- */
+function gps(){
+  const st=$('gpsSt');st.hidden=false;
+  if(!('geolocation' in navigator)){st.textContent='Este aparelho não informa a localização. Digite o local à mão.';return}
+  $('gps').disabled=true;$('gps').textContent='Lendo localização...';st.textContent='Lendo a localização do aparelho...';
+  navigator.geolocation.getCurrentPosition(async pos=>{
+    const n={lat:pos.coords.latitude,lng:pos.coords.longitude,acc:pos.coords.accuracy||0};
+    const r=`${n.lat.toFixed(4)}, ${n.lng.toFixed(4)}`+(n.acc>0?` (±${Math.round(n.acc)} m)`:'');let end='';
+    try{const q=new URLSearchParams({format:'jsonv2',lat:n.lat,lon:n.lng,zoom:'18',addressdetails:'1'});const res=await fetch('https://nominatim.openstreetmap.org/reverse?'+q);if(res.ok){const j=await res.json();const a=j.address||{},g=k=>(a[k]||'').trim();
+      const rua=g('road')||g('pedestrian')||g('footway')||g('residential'),num=g('house_number');
+      const parts=[rua?[rua,num].filter(Boolean).join(', '):'',g('neighbourhood')||g('suburb'),g('city')||g('town')||g('village')||g('county'),g('state')].filter((e,i,arr)=>e&&arr.indexOf(e)===i);
+      end=parts.length?parts.join(' - '):(j.display_name||'').split(',').slice(0,3).map(s=>s.trim()).join(', ')}}catch(e){}
+    S.coordenadas=r;$('localizacao').value=end||$('localizacao').value||r;save();
+    st.textContent=end?`Localização preenchida automaticamente (precisão de ±${Math.round(n.acc)} m).`:`Endereço não encontrado; as coordenadas foram preenchidas (±${Math.round(n.acc)} m).`;
+    $('gps').disabled=false;$('gps').textContent='📍 Usar minha localização';
+  },err=>{$('gps').disabled=false;$('gps').textContent='📍 Usar minha localização';
+    st.textContent=err.code===err.PERMISSION_DENIED?'Permissão de localização negada. Libere a permissão no navegador ou digite o local à mão.':'Não consegui ler a localização agora. Digite o local à mão.'},
+  {enableHighAccuracy:true,timeout:15000,maximumAge:60000});
+}
+$('gps').onclick=gps;
+try{navigator.permissions&&navigator.permissions.query({name:'geolocation'}).then(p=>{if(p.state==='granted'&&!val('localizacao'))gps()}).catch(()=>{})}catch(e){}
+
+/* ---------- assinatura ---------- */
+const cv=$('sig'),cx=cv.getContext('2d');let drawing=false,dirty=false;
+function sizeSig(){const r=cv.getBoundingClientRect();if(!r.width)return;const dpr=window.devicePixelRatio||1;cv.width=r.width*dpr;cv.height=r.height*dpr;cx.setTransform(dpr,0,0,dpr,0,0);cx.lineWidth=2;cx.lineCap='round';cx.lineJoin='round';cx.strokeStyle='#1a2140';
+  if(sigData){const im=new Image();im.onload=()=>cx.drawImage(im,0,0,r.width,r.height);im.src=sigData}}
+const pt=e=>{const r=cv.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]};
+cv.addEventListener('pointerdown',e=>{e.preventDefault();drawing=true;cv.setPointerCapture(e.pointerId);const[x,y]=pt(e);cx.beginPath();cx.moveTo(x,y)});
+cv.addEventListener('pointermove',e=>{if(!drawing)return;e.preventDefault();const[x,y]=pt(e);cx.lineTo(x,y);cx.stroke();dirty=true});
+const endSig=()=>{if(!drawing)return;drawing=false;if(dirty){sigData=cv.toDataURL('image/png');save()}};
+cv.addEventListener('pointerup',endSig);cv.addEventListener('pointercancel',endSig);
+$('sigClr').onclick=()=>{cx.clearRect(0,0,cv.width,cv.height);dirty=false;sigData=null;save()};
+new ResizeObserver(sizeSig).observe(cv);
+
+/* ---------- rascunho no aparelho ---------- */
+let idb=null;
+function openDB(){return new Promise(r=>{try{const q=indexedDB.open(KEY,1);q.onupgradeneeded=()=>q.result.createObjectStore('f');q.onsuccess=()=>r(q.result);q.onerror=()=>r(null)}catch(e){r(null)}})}
+function dbDo(mode,fn){return new Promise(r=>{if(!idb)return r(null);try{const tx=idb.transaction('f',mode);const q=fn(tx.objectStore('f'));tx.oncomplete=()=>r(q&&q.result);tx.onerror=()=>r(null)}catch(e){r(null)}})}
+const dbPut=(k,v)=>dbDo('readwrite',st=>st.put(v,k));
+function save(){try{const o={S,sig:sigData};FIELDS.forEach(k=>o[k]=$(k).value);localStorage.setItem(KEY,JSON.stringify(o))}catch(e){}update()}
+function today(){const d=new Date();$('data').value=`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;$('hora').value=`${pad(d.getHours())}:${pad(d.getMinutes())}`}
+function load(){let o=null;try{o=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+  if(o){FIELDS.forEach(k=>{if(o[k]!=null)$(k).value=o[k]});if(o.S)S=Object.assign(S,o.S);sigData=o.sig||null}
+  if(!o||!$('data').value)today();
+  $('det').querySelectorAll('input').forEach(x=>x.checked=S.det.includes(x.value));
+  renderItems();chkCntr();applyMode();sizeSig();
+}
+$('frm').addEventListener('input',e=>{if(FIELDS.includes(e.target.id))save()});
+$('frm').addEventListener('change',e=>{if(FIELDS.includes(e.target.id))save()});
+
+/* ---------- pendências ---------- */
+function pendentes(){
+  const need=[...(S.cargaSolta?[]:[['lacre','lacre'],['container','container']]),['veiculo','veículo'],...(S.cargaSolta?[['cargaSolta','carga solta']]:[]),['selfie','selfie do inspetor']];
+  return need.filter(([k])=>!fotos[k]).map(([,l])=>l);
+}
+function update(){const p=pendentes();$('pend').textContent=p.length?`Fotos obrigatórias pendentes: ${p.join(', ')}.`:'';$('pend').hidden=!p.length;$('gerar').disabled=p.length>0}
+
+/* ---------- diálogo ---------- */
+const dlg=$('dlg');
+function msgDlg(t,b,acts){$('dT').textContent=t;$('dB').innerHTML=b;$('dA').innerHTML='';(acts||[['OK',null,'p']]).forEach(([l,fn,c])=>{const bt=document.createElement('button');bt.type='button';bt.className=c||'';bt.textContent=l;bt.onclick=async()=>{dlg.close();if(fn)await fn()};$('dA').appendChild(bt)});if(!dlg.open)dlg.showModal()}
+function info(t){const m=$('msg');m.textContent=t||'';m.hidden=!t}
+
+/* ---------- PDF (mesmo layout do app original) ---------- */
+let refImgs=null;
+async function refImg(src){const b=await fetch(src).then(r=>{if(!r.ok)throw Error('img');return r.blob()});const d=await new Promise((r,j)=>{const f=new FileReader();f.onload=()=>r(f.result);f.onerror=j;f.readAsDataURL(b)});const im=await loadImg(d);return{dataUrl:d,width:im.naturalWidth,height:im.naturalHeight}}
+function rows(){
+  const fmtD=v=>{const m=/^(\d{4})-(\d{2})-(\d{2})$/.exec(v);return m?`${m[3]}/${m[2]}/${m[1]}`:v};
+  return[['Tipo de Carga',S.cargaSolta?'Carga solta':'Container'],['Data/Hora',`${fmtD(val('data'))} ${val('hora')}`.trim()],['Placa Veículo',ni(val('placaVeiculo').toUpperCase())],['Placa Reboque',ni(val('placaReboque').toUpperCase())],
+    ...(S.cargaSolta?[]:[['Condição Container',S.condicao],['Nº Container',`${ni(val('numContainer'))} (${`${val('tamanho')} ${val('tipo').toUpperCase()}`.trim()})`],['Lacre Principal',ni(val('lacrePrincipal').toUpperCase())],['Lacre Adicional',ni(val('lacreAdicional').toUpperCase())]]),
+    ['Cliente',ni(val('cliente').toUpperCase())],['Localização da Vistoria',ni(val('localizacao'))],...(S.coordenadas.trim()?[['Coordenadas GPS',S.coordenadas.trim()]]:[])];
+}
+function fileName(){return`checklist-${(val('placaVeiculo')||val('placaReboque')||'sem-placa').toUpperCase().replace(/[^A-Z0-9]+/g,'')||'sem-placa'}-${val('data')||'sem-data'}.pdf`}
+function buildPDF(sig){
+  const{jsPDF}=window.jspdf;const f=new jsPDF({unit:'mm',format:'a4'});
+  const INK=[15,23,42],MUT=[100,116,139],BLUE=[30,58,138],LINE=[226,232,240],GRN=[22,163,74],RED=[220,38,38],TC={OK:GRN,NOK:RED,'N/A':[71,85,105]};
+  let y=12;const need=h=>{if(y+h>285){f.addPage();y=12}};const col=c=>f.setTextColor(c[0],c[1],c[2]);
+  const sec=t=>{need(12);y+=3;f.setFont('helvetica','bold').setFontSize(10);col(BLUE);f.text(t.toUpperCase(),12,y);f.setDrawColor(...BLUE).setLineWidth(.4).line(12,y+1.5,198,y+1.5);y+=6};
+  f.setFont('helvetica','bold').setFontSize(12);col(INK);f.text('ESTRELA LOGÍSTICA E TRANSPORTES LTDA',12,y+4);
+  f.setFontSize(8);col(BLUE);f.text('FR-SGQ-058 Rev-00',198,y+4,{align:'right'});
+  f.setFont('helvetica','normal').setFontSize(8);col(MUT);f.text('CNPJ: 51.641.405/0001-40',12,y+9);f.text('R Almirante Vivaldo Cheola, 271 - Santos/SP',12,y+13);y+=20;
+  f.setFont('helvetica','bold').setFontSize(13);col(INK);f.text('INSPEÇÃO DE SEGURANÇA',105,y,{align:'center'});
+  f.setFont('helvetica','normal').setFontSize(8);col(MUT);f.text(S.cargaSolta?'(veículo e carga solta)':'(veículo, container e lacre)',105,y+4.5,{align:'center'});y+=8;
+  sec('Identificação da operação e unidade');
+  const r=rows();for(let i=0;i<r.length;i+=2){need(10);[r[i],r[i+1]].forEach((e,j)=>{if(!e)return;const x=12+j*93;f.setFont('helvetica','bold').setFontSize(7);col(MUT);f.text(e[0].toUpperCase(),x,y);f.setFont('helvetica','normal').setFontSize(10);col(INK);f.text(f.splitTextToSize(e[1],89)[0]||'',x,y+4.5)});y+=10}
+  const img=(im,w)=>{if(!im)return;const h=w*im.height/im.width;need(h+4);f.addImage(im.dataUrl,'JPEG',(210-w)/2,y,w,h);y+=h+4};
+  const list=(t,names,st)=>{need(12+names.length*5.5);sec(t);names.forEach((n,i)=>{const s=st[i]||'N/A';f.setFont('helvetica','normal').setFontSize(9);col(INK);f.text(`${i+1}. ${n}`,13,y);f.setFont('helvetica','bold');col(TC[s]);f.text(s,197,y,{align:'right'});f.setDrawColor(...LINE).setLineWidth(.2).line(12,y+2,198,y+2);y+=5.5})};
+  if(show17()){img(refImgs&&refImgs.truck,110);list('Inspeção de segurança (17 pontos)',P17,S.s17)}
+  if(!S.cargaSolta){
+    need((refImgs?145*refImgs.container.height/refImgs.container.width+4:0)+12+45.5+12);img(refImgs&&refImgs.container,145);list('Inspeção de segurança (7 pontos)',P7,S.s7);
+    need(8);f.setFont('helvetica','normal').setFontSize(9);col(INK);f.text('Carcaça Ventil. Reefer',13,y);f.setFont('helvetica','bold');col(TC[S.reefer]);f.text(S.reefer,197,y,{align:'right'});y+=7;
+    sec('Inspeção — Detecção');f.setFont('helvetica','normal').setFontSize(9);col(INK);
+    for(const l of f.splitTextToSize(S.det.join(', ')||'Nenhuma ocorrência assinalada',186)){need(5);f.text(l,12,y);y+=5}
+  }
+  sec('Parecer final');need(14);const res=val('resultado');
+  f.setFont('helvetica','bold').setFontSize(7);col(MUT);f.text('RESULTADO DA INSPEÇÃO',12,y);f.text('MOTORISTA / INSPETOR',105,y);
+  f.setFontSize(11);col(res.startsWith('APROVADO')?GRN:RED);f.text(res,12,y+5);f.setFont('helvetica','normal');col(INK);f.text(ni(val('inspetor')),105,y+5);y+=10;
+  need(12);f.setFont('helvetica','bold').setFontSize(7);col(MUT);f.text('CPF',12,y);f.text('TELEFONE',105,y);f.setFont('helvetica','normal').setFontSize(10);col(INK);f.text(ni(val('cpf')),12,y+5);f.text(ni(val('telefone')),105,y+5);y+=10;
+  need(36);f.setFont('helvetica','bold').setFontSize(7);col(MUT);f.text('ASSINATURA DIGITAL',12,y);y+=2;f.setDrawColor(...LINE).setLineWidth(.3).rect(12,y,90,30);
+  if(sig){const k=Math.min(86/sig.width,26/sig.height);f.addImage(sig.dataUrl,'PNG',14,y+2,sig.width*k,sig.height*k)}else{f.setFont('helvetica','italic').setFontSize(8);col(MUT);f.text('Sem assinatura',57,y+15,{align:'center'})}
+  y+=34;sec('Observações');f.setFont('helvetica','normal').setFontSize(9);col(INK);
+  for(const l of f.splitTextToSize(ni(val('observacoes')),186)){need(5);f.text(l,12,y);y+=5}y+=3;
+  sec('Registro fotográfico');
+  for(const[t,k]of[['1. Foto do lacre','lacre'],['2. Foto do container','container'],['3. Foto do veículo','veiculo'],['4. Foto da carga solta','cargaSolta']]){
+    if(S.cargaSolta&&(k==='lacre'||k==='container'))continue;if(!S.cargaSolta&&k==='cargaSolta')continue;
+    const n=fotos[k];const s=n?Math.min(186/n.width,105/n.height):0,h=n?n.height*s:6;need(h+8);
+    f.setFont('helvetica','bold').setFontSize(8);col(INK);f.text(t.toUpperCase()+(n&&n.ts?`  —  ${n.ts}`:''),12,y);y+=2;
+    if(n){const w=n.width*s;f.addImage(n.dataUrl,'JPEG',12+(186-w)/2,y,w,h)}else{f.setFont('helvetica','italic').setFontSize(8);col(MUT);f.text('Foto não registrada',12,y+4)}y+=h+6;
+  }
+  const u=fotos.selfie;if(u){const k=Math.min(186/u.width,120/u.height),w=u.width*k,h=u.height*k;need(h+24);sec('Selfie do motorista / inspetor');f.addImage(u.dataUrl,'JPEG',(210-w)/2,y,w,h);y+=h+6}
+  const n=f.getNumberOfPages();for(let p=1;p<=n;p++){f.setPage(p);f.setFont('helvetica','normal').setFontSize(7);col([140,140,140]);f.text(`FR-SGQ-058 · Página ${p} de ${n}`,198,292,{align:'right'})}
+  return f.output('blob');
+}
+function baixar(file){const u=URL.createObjectURL(file);const a=document.createElement('a');a.href=u;a.download=file.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),10000)}
+async function compartilhar(file){
+  if(navigator.canShare&&navigator.canShare({files:[file]})){
+    try{await navigator.share({files:[file],title:'Checklist de Inspeção - Estrela Logística'});info('');return true}
+    catch(e){if(e&&e.name==='AbortError')return false;}
+  }
+  baixar(file);info('Este aparelho não permite enviar direto. O PDF foi baixado: anexe-o na conversa do WhatsApp.');window.open('https://wa.me/','_blank');return true;
+}
+let lastPdf=null;
+$('gerar').onclick=async()=>{
+  const p=pendentes();if(p.length){info(`Fotos obrigatórias pendentes: ${p.join(', ')}.`);return}
+  if(!window.jspdf){msgDlg('Sem conexão','<p>O gerador de PDF não carregou. Verifique a internet e recarregue a página — os dados e fotos ficam salvos no aparelho.</p>');return}
+  const go=async()=>{
+    $('busy').classList.add('on');$('gerar').disabled=true;$('gerar').textContent='Gerando PDF...';info('');await new Promise(r=>setTimeout(r,50));
+    try{
+      if(!refImgs){try{const[t,c]=await Promise.all([refImg('caminhao-container-pontos.jpg'),refImg('container-vazio-pontos.jpg')]);refImgs={truck:t,container:c}}catch(e){}}
+      let sig=null;if(sigData){const im=await loadImg(sigData);sig={dataUrl:sigData,width:im.naturalWidth,height:im.naturalHeight}}
+      const blob=buildPDF(sig);lastPdf=new File([blob],fileName(),{type:'application/pdf'});
+      $('busy').classList.remove('on');
+      const acts=[['📲 Enviar pelo WhatsApp',()=>compartilhar(lastPdf),'p'],['Baixar PDF',()=>baixar(lastPdf),''],['Fechar',null,'']];
+      msgDlg('PDF pronto',`<p><strong>${esc(lastPdf.name)}</strong><br>${(blob.size/1048576).toFixed(1)} MB · resultado: ${esc(val('resultado'))}</p>`,acts);
+    }catch(e){console.error(e);$('busy').classList.remove('on');info('Não foi possível gerar o PDF. Tente novamente.')}
+    finally{$('gerar').textContent='📲 Salvar PDF e Enviar pelo WhatsApp';update()}
+  };
+  const c=val('numContainer');
+  if(!S.cargaSolta&&c&&isoOk(c)===false)msgDlg('Dígito do container não confere',`<p>${esc(c)} não passa na verificação ISO. Confira o número na porta do container.</p>`,[['Gerar mesmo assim',go,'p'],['Corrigir',()=>$('numContainer').focus(),'']]);
+  else go();
+};
+
+$('novo').onclick=()=>msgDlg('Começar nova inspeção?','<p>Todos os campos, fotos e a assinatura serão apagados do aparelho.</p>',[['Apagar e começar',async()=>{
+  try{localStorage.removeItem(KEY)}catch(e){}await dbDo('readwrite',st=>st.clear());
+  FIELDS.forEach(k=>{const el=$(k);el.value=el.tagName==='SELECT'?el.options[k==='tamanho'?1:0].value:'';el.classList.remove('auto')});
+  S={cargaSolta:false,condicao:'Vazio',coordenadas:'',s17:P17.map(()=>'OK'),s7:P7.map(()=>'OK'),reefer:'N/A',det:[]};
+  fotos={};PHOTOS.forEach(p=>{showPhoto(p.k);$('ai_'+p.k).hidden=true});sigData=null;dirty=false;cx.clearRect(0,0,cv.width,cv.height);$('gpsSt').hidden=true;info('');
+  load();scrollTo({top:0,behavior:'smooth'})},'p'],['Cancelar',null,'']]);
+
+(async()=>{idb=await openDB();for(const p of PHOTOS){const v=await dbDo('readonly',st=>st.get(p.k));if(v&&v.dataUrl){fotos[p.k]=v;showPhoto(p.k)}}load()})();
+})();
+</script>
+</body>
+</html>
